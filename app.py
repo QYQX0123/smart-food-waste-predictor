@@ -7,6 +7,7 @@ from forecasting import (evaluate, forecast, load_sample, prepare_data, preparat
                          scenario)
 from operations_ui import render_records
 from menu_ui import render_menu
+from economics_ui import render_costs
 
 st.set_page_config(page_title="Food Demand Planner", page_icon="🍽️", layout="wide")
 language = st.sidebar.radio("Language / 语言", ["English", "中文"])
@@ -111,3 +112,6 @@ with st.expander(t("Meal operations", "食堂运营")):
 
 with st.expander(t("Multi dish forecasting", "多菜品预测")):
     render_menu(t, dates, temperature, method, buffer)
+
+with st.expander(t("Cost and waste comparison", "成本与减废效果对比")):
+    render_costs(t, validation, buffer, method)
