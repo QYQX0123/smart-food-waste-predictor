@@ -13,6 +13,22 @@ An interactive prototype for exploring how a canteen could plan daily meal prepa
 - Review simulated surplus and shortage, and download the plan as CSV.
 - Switch between English and Chinese.
 
+## Canteen operations
+
+Open the sections below the main dashboard to use the additional tools.
+
+- **Meal operations** saves prepared, sold, donated, staff and discarded portions by date and dish. Records are stored locally in `.local_data/canteen.sqlite3`. Unclassified portions remain visible until their destination is recorded.
+- **Multi dish forecasting** generates a separate plan for each dish. Upload a CSV with `date,dish,demand,temperature`, with at least 56 rows per dish, or use the synthetic menu.
+- **Cost and waste comparison** estimates surplus costs and shortage penalties for the selected method and the weekday baseline.
+- **Holiday and event forecasting** accepts an `event` column with 0 for ordinary days and 1 for event days. Select future event dates to include their effect in the forecast.
+- **Forecast uncertainty** displays an empirical range based on absolute errors in the holdout. Future coverage may differ.
+- **Weekly report** exports a weekly CSV and a Markdown report with planning assumptions and holdout errors.
+- **Management dashboard** summarises saved meal records and recorded discard costs.
+- **Kitchen capacity limits** caps daily preparation at a chosen capacity and shows the remaining forecast gap.
+- **Data quality** flags missing dates, zero demand and unusual values using the interquartile range.
+
+The menu and event demonstrations use synthetic data. Cost comparisons and forecast ranges are estimates. Review records and assumptions before making operational decisions.
+
 ## Run locally
 
 Use Python 3.10 or newer. In PowerShell, open the project directory and run

@@ -13,6 +13,7 @@ from uncertainty_ui import render_uncertainty
 from report_ui import render_report
 from management_ui import render_management
 from capacity_ui import render_capacity
+from quality_ui import render_quality
 
 st.set_page_config(page_title="Food Demand Planner", page_icon="🍽️", layout="wide")
 language = st.sidebar.radio("Language / 语言", ["English", "中文"])
@@ -135,3 +136,6 @@ with st.expander(t("Management dashboard", "管理仪表盘")):
 
 with st.expander(t("Kitchen capacity limits", "厨房产能限制")):
     render_capacity(t, future)
+
+with st.expander(t("Data quality", "数据质量分析")):
+    render_quality(t, data)
