@@ -54,6 +54,8 @@ The demo covers 210 days beginning in January 2025. The default forecast starts 
 
 Upload a CSV with these columns.
 
+The root file `sample.csv` is a ready-to-upload synthetic example with 210 daily rows. It also includes an `event` column for the holiday and event forecasting section. Select CSV in the sidebar and upload it to explore the main dashboard.
+
 | Column | Meaning |
 |---|---|
 | `date` | Date in YYYY-MM-DD format, unique per row |
