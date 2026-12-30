@@ -5,6 +5,7 @@ import streamlit as st
 
 from forecasting import (evaluate, forecast, load_sample, prepare_data, preparation,
                          scenario)
+from operations_ui import render_records
 
 st.set_page_config(page_title="Food Demand Planner", page_icon="🍽️", layout="wide")
 language = st.sidebar.radio("Language / 语言", ["English", "中文"])
@@ -103,3 +104,6 @@ with evaluation:
     st.caption(t("Surplus and shortage are simulated portions under the selected buffer. "
                  "Actual food waste depends on kitchen operations and is not measured here.",
                  "余量和缺口为所选备餐余量下的模拟份数。实际食物浪费还取决于厨房运营，本项目未测量实际浪费。"))
+
+with st.expander(t("Meal operations", "食堂运营")):
+    render_records(t)
