@@ -11,6 +11,7 @@ from economics_ui import render_costs
 from event_ui import render_events
 from uncertainty_ui import render_uncertainty
 from report_ui import render_report
+from management_ui import render_management
 
 st.set_page_config(page_title="Food Demand Planner", page_icon="🍽️", layout="wide")
 language = st.sidebar.radio("Language / 语言", ["English", "中文"])
@@ -127,3 +128,6 @@ with st.expander(t("Forecast uncertainty", "预测不确定性")):
 
 with st.expander(t("Weekly report", "每周报告")):
     render_report(t, future, scores, method, buffer, temperature, source)
+
+with st.expander(t("Management dashboard", "管理仪表盘")):
+    render_management(t)
