@@ -6,6 +6,7 @@ import streamlit as st
 from forecasting import (evaluate, forecast, load_sample, prepare_data, preparation,
                          scenario)
 from operations_ui import render_records
+from menu_ui import render_menu
 
 st.set_page_config(page_title="Food Demand Planner", page_icon="🍽️", layout="wide")
 language = st.sidebar.radio("Language / 语言", ["English", "中文"])
@@ -107,3 +108,6 @@ with evaluation:
 
 with st.expander(t("Meal operations", "食堂运营")):
     render_records(t)
+
+with st.expander(t("Multi dish forecasting", "多菜品预测")):
+    render_menu(t, dates, temperature, method, buffer)
